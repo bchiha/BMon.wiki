@@ -1,3 +1,3 @@
 ## BMon Topics
 
-[JMon features](jmon_features)
+[JMon features](JMon Features)
