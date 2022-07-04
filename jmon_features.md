@@ -7,3 +7,34 @@ There are some really nice features that JMON has which have been incorporated i
     - `RST 28H` This starts the Single Line Stepper from the current location in the code.  An Interrupt Adaptor is needed for this feature to work (see below).
     - `RST 30H` This checks the busy state of the LCD Add-on.  The RST call will exit when the LCD is not busy.  Useful when sending data to the LCD Add-on.
     - `RST 38H` This calls the Stepper routine when a hardware Interrupt is triggered.  A Hardware Adaptor is needed as the TEC-1 doesn't have anything connected to the `INT` line (see below).
+
+## External Jump Table
+The following routines can be used in external software.  To access them use `CALL xxxx`, where xxxx is the address of the routine in the jump block.
+| Address | Routine |
+| ------- | ------- |
+| 0x0041 | Menu Routine |
+| 0x0044 | Perimeter Handler Routine |
+| 0x0047 | Menu Routine (Soft entry) |
+| 0x004A | Bit Bang Serial Transit Byte Routine |
+| 0x004D | Bit Bang Serial Receive Byte Routine |
+| 0x0050 | Perimeter Handler (Soft entry) |
+| 0x0053 | Bit Bang Delay Routine |
+| 0x0056 | Ascii Scroller Routine |
+| 0x0059 | Music Routine |
+### Menu Routine
+`CALL 0x0041`
+
+## Single Stepper
+
+## Soft / Hard Reset
+
+## Shift Key 
+The Shift key has an important feature that when used in conjunction with other keys calls special routines.  The most important one is `Shift-0`.  This calls the Main Menu routine.  Here is what each Shift-n key does.
+| Key | Feature | Key | Feature | Key | Feature |
+| :---: | ------- | :---: | ------- | :---: | ------- |
+| 0 | Main Menu | 1 | Address - 1 | 2 | Call Stepper |
+| 4 | Address + 4 | 5 | Soft Reset | 6 | Address - 4 |
+| 7 | Show Registers | 8 | Address + 8 | 9 | Address + 1 |
+| A | Address - 8 | | | |
+
+Using the Address jump routines can quickly get you to the address that you need.  They are placed in a Plus formation on the keypad   
