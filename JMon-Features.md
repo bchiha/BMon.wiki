@@ -1,9 +1,0 @@
-## JMON Features within BMON
-There are some really nice features that JMON has which have been incorporated into BMON.  Some of these are not well known.  The following features on JMON has been retained on BMON.
-- **KeyPad:** All keys have an 'auto repeat' behaviour.  Simply, hold the key down for 1 second and the key press will repeat.  This is useful when using the `+` and `-` keys for address moving.  When data is being entered, the address will auto increment to the next address when a byte has been entered.  If a mistake is made, just press `AD` twice to re-key in the data.
-- **RST xx:** Z80 Restart jump blocks can be used to assist with keyboard/screen features
-    - `RST 08H` This simulates a `HALT` instruction by checking that a key is released, and looping until a key is pressed.  Register `A` and `I` will store the key pressed.
-    - `RST 18H` This does an seven segment "scan" and check if a key has been pressed.  It requires continual looping.  If the `ZERO` flag is set, or Register `A` doesn't contain `0xFF`, a key has been pressed.  The data that is displayed on the seven segments at the location of the address in `V_DISPLAY` (see below).
-    - `RST 28H` This starts the Single Line Stepper from the current location in the code.  An Interrupt Adaptor is needed for this feature to work (see below).
-    - `RST 30H` This checks the busy state of the LCD Add-on.  The RST call will exit when the LCD is not busy.  Useful when sending data to the an LCD Add-on.
-    - `RST 38H` This calls the Stepper routine when a hardware Interrupt is triggered.  A Hardware Adaptor is needed as the TEC-1 doesn't have anything connected to the `INT` line (see below).
