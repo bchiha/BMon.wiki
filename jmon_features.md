@@ -1,4 +1,4 @@
-## JMON Features within BMON
+## Main Features from JMON used in BMON 
 There are some really nice features that JMON has which have been incorporated into BMON.  Some of these are not well known.  The following features on JMON have been retained on BMON.
 - **KeyPad:** All keys have an 'auto repeat' behaviour.  Simply, hold the key down for 1 second and the key press will repeat.  This is useful when using the `+` and `-` keys for address moving.  When data is being entered, the address will auto-increment to the next address when a byte has been entered.  If a mistake is made, just press `AD` twice to re-key in the data.
 - **RST xx:** Z80 Restart jump blocks can be used to assist with keyboard/screen features
