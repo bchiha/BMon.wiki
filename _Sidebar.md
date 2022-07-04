@@ -1,3 +1,4 @@
 ## BMon Topics
 
-[JMon features](JMon Features)
+- [JMon features](jmon_features)
+- [Main Menu](main_menu)
