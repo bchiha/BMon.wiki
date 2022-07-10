@@ -1,5 +1,6 @@
 # BMon Topics
 
-- [Memory Map](memory_map)
-- [Main Features](jmon_features)
+- [Getting Started](getting_started)
 - [Main Menu](main_menu)
+- [Main Features](main_features)
+- [Memory Map](memory_map)
