@@ -1,0 +1,27 @@
+# BMON on a TEC-1D
+
+A 2K version on BMON has been provided to use on a TEC-1D and TEC-1F with 2K memory mapping selected.
+
+The 2K version contains the Serial Routines, alternate keypad patch and the ASCII Banner routine.  `SHIFT-0` is still the way access to these routines is done.
+
+In terms of memory allocation. `0x0000` to `0x07FF` is used for BMON.  `0x0800` to `0x08FF` is reserved RAM for BMON. and the Starting user address is `0x0900`.  Any reference to addresses in this documentation starting with `0x3Fxx` is now at `0x08xx`  where `xx` is the same.
+
+## TEC-1F mods
+
+Ideally, the 8K version of BMON should be used on the TEC-1F, but a 4K 2732 EPROM will work.  This will allow BMON and another TEC Monitor to work.  To use a 4K 2732 ROM chip, the following is required:
+- Set the 3 Memory selector 8K/2K jumpers to 2K
+- Set the A11/SW jumper to use the Switch SW.
+- Wire Pin 26 on the ROM socket to 5V.  This will ensure Pin 24 on the 2732 ROM has power.  Pin 26 isn't connected for a 28C64 EEPROM.
+- Ensure the Clock speed is set to 4Mhz or XTAL.
+
+If the HI/LOW switch is set to where BMON is stored on the ROM then the start address will be `0x0900`.  
+
+## TEC-1D mods
+
+To use BMON on a TEC-1D firstly burn the 2K ROM to either the upper or lower addresses of the 2732 EPROM.  Then make the following hardware changes.
+- Attach a 4kHz crystal oscillator.  This can be done with the Crystal Oscillator described in the TE Magazine issue 14 (pp 19).  This circuit halves the clock speed, therefore insert an 8Mhz Crystal to get the correct clock speed
+- For Bit-Bang SIO routines to work, the following circuitry is required.  I haven't tested this yet, but others have and it does work.  
+
+<img src="img/tec-to-serial.jpg" alt="arrows" width="600">
+
+Credit to Craig Jones for this design.
