@@ -23,7 +23,7 @@ The Seven Segments displays show the list of games.  To select a game use `+` or
 
 ## Segment Target Game
 
-A Moving segment winds around the display.  When it is at the fourth display segment from the left and the bottom segment is lit, Press any key.  If successful, a number will briefly be displayed showing the number of rounds passed...  Try to get to 30 rounds!  
+A Moving segment winds around the display.  When it is at the fourth display segment from the left and the bottom segment is lit, Press any key.  If successful, a number will briefly be displayed showing the number of rounds passed...  Try to get to 50 rounds!  
 
 <img src="img/game_sh.png" width="500">
 

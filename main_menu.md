@@ -85,8 +85,10 @@ This routine can be called directly from the source code.  Simply place the addr
 
 These items are big enough to have their own pages.  Look at the sidebar for more information on these menu items.
 
+<img align="right" src="img/notes.png" alt="arrows" width="100">
+
 ## Music Routine
 
 This is technically not on the menu, but it is worth noting here.  It will play a series of `notes` to the TEC Speaker.  It works similar to the ASCII scrolling routine.  Place the address of where the notes are stored at `0x3F9A` and either press `SHIFT-D` or `CALL 0x0059` in the code.
 
-I have include sample tunes in the resources directory.  Use the INTEL Hex loading routine to load them to the TEC and set the `0x3F9A` address.  Then run the routine and enjoy the music...
+I have include sample tunes in the resources directory.  Use the INTEL Hex loading routine to load them to the TEC and set the `0x3F9A` address.  Then run the routine and enjoy the music...  
