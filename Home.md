@@ -12,7 +12,7 @@ For more information look at the topics on the Side Bar **----->**
 ## Videos
 
 Here is a quick 5 minute video showing an overview of all the  
-[BMon Features](https://www.youtube.com/embed/AK2FOw1ilg0).  A must watch!
+[BMon Features](https://youtu.be/ZUoBOLNuBQQ).  A must watch!
 
 Also, a
 [TEC-1F Build](https://www.youtube.com/embed/AK2FOw1ilg0) Video

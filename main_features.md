@@ -58,7 +58,7 @@ To configure the menu, an 11-byte string is required to be placed at `0x3F8D`.  
 - 2-byte address of Menu SegmentData Table
 - 0xC9
 
-For more information, have a look at [games.z80](../blob/master/code/games.z80) file or [JMON_Notes.pdf](../blob/master/resources/JMON_Notes.pdf)
+For more information, have a look at [games.z80](../blob/main/code/games.z80) file or [JMON_Notes.pdf](../blob/main/resources/JMON_Notes.pdf)
 
 ### Perimeter Handler Routine
 
@@ -73,7 +73,7 @@ To configure the perimeter handler, a 10-byte string is required to be placed at
 - First Parameter Item, Total Parameters
 - 2-byte address of Jump address when `GO` is pressed
 
-For more information, have a look at the [bmon_8K.z80](../blob/master/code/bmon_8K.z80) file or [JMON_Notes.pdf](../blob/master/resources/JMON_Notes.pdf).
+For more information, have a look at the [bmon_8K.z80](../blob/main/code/bmon_8K.z80) file or [JMON_Notes.pdf](../blob/main/resources/JMON_Notes.pdf).
 
 ### Menu Routine & Perimeter Handler (Soft entry)
 

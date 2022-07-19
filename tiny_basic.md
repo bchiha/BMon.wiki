@@ -18,7 +18,7 @@ TEC-1F VERSION BY B CHIHA, 2022
 OK
 >
 ```
-There are numerous documents in the BASIC language.  All Basic languages are slightly different but have similar syntax.  Tiny Basic is a limited version of Basic due to it being able to fit in 2K of memory.  To learn about Tiny Basic, I have included the [Tiny Basic Manual](../blob/master/resources/TinyBASIC-2.0.pdf).  Have a good read of it.  All of these features are included in my version of Tiny Basic.
+There are numerous documents in the BASIC language.  All Basic languages are slightly different but have similar syntax.  Tiny Basic is a limited version of Basic due to it being able to fit in 2K of memory.  To learn about Tiny Basic, I have included the [Tiny Basic Manual](../blob/main/resources/TinyBASIC-2.0.pdf).  Have a good read of it.  All of these features are included in my version of Tiny Basic.
 
 A collection of [example programs](#-tiny-basic-example-programs) have been provided and can be typed in.  If you write a program, please let me know and I will add it to this list.
 
