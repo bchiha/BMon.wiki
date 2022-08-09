@@ -6,6 +6,7 @@
     - [The DOTs are special...](#the-dots-are-special)
   - [First Program](#first-program)
   - [Compiling and Debugging Z80 Code](#compiling-and-debugging-z80-code)
+  - [Keying in code from the Talking Electronic Magazines](#keying-in-code-from-the-talking-electronic-magazines)
   - [If it doesn't work](#if-it-doesnt-work)
 
 
@@ -94,6 +95,19 @@ BMon is designed to be used in conjunction with your personal computer.  I use t
 - [CoolTerm](https://freeware.the-meiers.org/) - I Use CoolTerm as my serial terminal emulator.  It works on all platforms and can transmit binary files to the TEC.
 
 When ready, use the SIO transfer routines to upload your code to the TEC-1F.
+
+## Keying in code from the Talking Electronic Magazines
+A great way to learn how to use the TEC-1F is to key in programs that are presented in the TE Magazines Issues 10 to 15.  If they don't require any keypad input then all is okay, but if keypad is required, the program might not work using BMON.  This is because they way the keypad press is handled.  Using an older Monitor like MON-1 and MON-2 using the NMI (Non Maskable Interrupt) to trigger and save a keyboard read.  BMON uses 'Polling' instead and had `RST` calls to do all the keypad reading for you.  
+
+Below is a conversion table that will help convert older code to work on BMON when a keypad press is required.
+
+| Old Command | BMON replacement | Reason |
+| ----------- | ---------------- | ------ |
+| `HALT` | `RST 08` | RST 08 Simulates a HALT command where the program will wait until a key is pressed |
+| `LOAD A,I` | `RST 20` | Keyboard is being polled and the key pressed if any is being stored in the Register 'I'.  Place it in the 'A' register to check what key has been pressed. If LOAD A,I is immediately after the HALT instruction, then just use RST 08 which does the LOAD A already. |
+
+
+**Note**: Almost all code starts at addresses `0x0800` or `0x0900`.  This will need to be changed to `0x2000` for BMON.  This will effect `CALL` and `JP` commands.  A fun exercise is to go through the code and make this changes yourself.
 
 ## If it doesn't work
 BMon has been tested on multiple TEC-1F builds.  It could be a hardware issue.  Ensure that the memory map is set to 8K and A11 Pin connected.  Try a different Monitor to ensure the hardware is working correctly.  Part of the fun of this hobby is trying to figure out how to fix things.  Goodluck.  Contact me if you are stuck....
