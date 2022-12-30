@@ -29,6 +29,8 @@ To connect the TEC-1F to the outside world a [USB to Serial adaptor](getting_sta
 
 Ensure that the speed of the TEC-1F is set to 4Mhz.  A simple way to test the connection is to use the SIO out routine to send data from the TEC-1F.  Compare the data sent to what is stored on the TEC.
 
+__Note__: In the `resources/transfer_tool/` directory is a c++ program that can be used to send Z80 Binary or Intel Hex files straight from the command prompt.  This routine can be used instead of a Serial Terminal Emulator if on data is being sent to the TEC.
+
 ## Serial I/O Input Routine
 
 This routine receives data from an external computer to the TEC-1F.  It requires a START and END address to where the data is to be stored on the TEC.  A data entry style menu will be shown with `xxxx -S` for the start address and `xxxx -E` for the end address.  Key in the address, and press `+` or `-` to access the next address.  Press `GO` when ready.

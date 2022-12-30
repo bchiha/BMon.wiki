@@ -18,10 +18,23 @@ If the HI/LOW switch is set to where BMON is stored on the ROM then the start ad
 
 ## TEC-1D mods
 
-To use BMON on a TEC-1D firstly burn the 2K ROM to either the upper or lower addresses of the 2732 EPROM.  Then make the following hardware changes.
+To use BMON on a TEC-1D firstly burn the 2K ROM to either the upper or lower addresses of the 2732 EPROM.  Or use a 2K EEPROM like a 27C16 and set the `HI/LOW` switch to `HI`.
+
+Then make the following hardware changes.
 - Attach a 4kHz crystal oscillator.  This can be done with the Crystal Oscillator described in the TE Magazine issue 14 (pp 19).  This circuit halves the clock speed, therefore insert an 8Mhz Crystal to get the correct clock speed
-- For Bit-Bang SIO routines to work, the following circuitry is required.  I haven't tested this yet, but others have and it does work.  
+<img align="right" src="img/jmon_mod_r.png" alt="arrows" width="100">
+- The keyboard input detection scans `Port 3` and checks data line `D6` to be low.  This is historic for when using the JMON DAT board.  Since this board isn't being used.  The JMON MOD resistor is to be installed on the TEC-1D.  It is a `4K7` Resistor that is between `Pin 10` (D6) of the CPU and `Pin 15` of the 4049 Socket.  See the picture on the right.
+- For Bit-Bang SIO routines to work, the following circuitry is required.
 
 <img src="img/tec-to-serial.jpg" alt="arrows" width="600">
 
 Credit to Craig Jones for this design.
+
+### TEC-1D Serial mod installation
+This is one way of connecting the Serial Mod to the TEC-1D.  In the PCB diagram, the 10K resistor can be placed on top of the 2K2 resistor.  See actual picture.  The 5V line only goes up to the 10K resistor.  Don't connect it to the serial header.
+
+<img src="img/tec1d-adaptor.png" alt="arrows" width="600">
+
+<img src="img/tec_mod2.jpg" alt="arrows" width="600">
+<img align="left" src="img/tec_mod1.jpg" alt="arrows" width="250">
+<img align="right" src="img/tec_mod3.jpg" alt="arrows" width="250">
