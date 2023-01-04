@@ -11,19 +11,20 @@ In terms of memory allocation. `0x0000` to `0x07FF` is used for BMON.  `0x0800` 
 Ideally, the 8K version of BMON should be used on the TEC-1F, but a 4K 2732 EPROM will work.  This will allow BMON and another TEC Monitor to work.  To use a 4K 2732 ROM chip, the following is required:
 - Set the 3 Memory selector 8K/2K jumpers to 2K
 - Set the A11/SW jumper to use the Switch SW.
-- Wire Pin 26 on the ROM socket to 5V.  This will ensure Pin 24 on the 2732 ROM has power.  Pin 26 isn't connected for a 28C64 EEPROM.
+- Wire Pin 26 on the ROM socket to 5V.  This will ensure Pin 24 on the 2732 ROM has power.  Pin 26 isn't connected to a 28C64 EEPROM.
 - Ensure the Clock speed is set to 4Mhz or XTAL.
 
 If the HI/LOW switch is set to where BMON is stored on the ROM then the start address will be `0x0900`.  
 
 ## TEC-1D mods
 
-To use BMON on a TEC-1D firstly burn the 2K ROM to either the upper or lower addresses of the 2732 EPROM.  Or use a 2K EEPROM like a 27C16 and set the `HI/LOW` switch to `HI`.
+To use BMON on a TEC-1D first burn the 2K ROM to either the upper or lower addresses of the 2732 EPROM.  Or use a 2K EEPROM like a 27C16 and set the `HI/LOW` switch to `HI`.
 
 Then make the following hardware changes.
 - Attach a 4kHz crystal oscillator.  This can be done with the Crystal Oscillator described in the TE Magazine issue 14 (pp 19).  This circuit halves the clock speed, therefore insert an 8Mhz Crystal to get the correct clock speed
 <img align="right" src="img/jmon_mod_r.png" alt="arrows" width="150">
-- The keyboard input detection scans `Port 3` and checks data line `D6` to be low.  This is historic for when using the JMON DAT board.  Since this board isn't being used.  The JMON MOD resistor is to be installed on the TEC-1D.  It is a `4K7` Resistor that is between `Pin 10` (D6) of the CPU and `Pin 15` of the 4049 Socket.  See the picture on the right.
+- The keyboard input detection scans `Port 3` and checks data line `D6` to be low.  This is historic for when using the JMON DAT board.  Since this board isn't being used.  The JMON MOD resistor is to be installed on the TEC-1D.  It is a `4K7` Resistor that is between `Pin 10` (D6) of the CPU and `Pin 15` of the 4049 Socket.  See the picture on the right.  **Note:** If the keyboard doesn't work the the `4K7` resistor, try `2K2` or even `1K`.  Some boards have different voltage levels on Pin 15.
+
 - For Bit-Bang SIO routines to work, the following circuitry is required.
 
 <img src="img/tec-to-serial.jpg" alt="arrows" width="600">
@@ -31,7 +32,7 @@ Then make the following hardware changes.
 Credit to Craig Jones for this design.
 
 ### TEC-1D Serial mod installation
-This is one way of connecting the Serial Mod to the TEC-1D.  In the PCB diagram, the 10K resistor can be placed on top of the 2K2 resistor.  See actual picture.  The 5V line only goes up to the 10K resistor.  Don't connect it to the serial header.
+This is one way of connecting the Serial Mod to the TEC-1D.  In the PCB diagram, the 10K resistor can be placed on top of the 2K2 resistor.  See the actual picture.  The 5V line only goes up to the 10K resistor.  Don't connect it to the serial header.
 
 <img src="img/tec1d-adaptor.png" alt="arrows" width="600">
 
