@@ -23,7 +23,7 @@ To use BMON on a TEC-1D first burn the 2K ROM to either the upper or lower addre
 Then make the following hardware changes.
 - Attach a 4kHz crystal oscillator.  This can be done with the Crystal Oscillator described in the TE Magazine issue 14 (pp 19).  This circuit halves the clock speed, therefore insert an 8Mhz Crystal to get the correct clock speed
 <img align="right" src="img/jmon_mod_r.png" alt="arrows" width="150">
-- The keyboard input detection scans `Port 3` and checks data line `D6` to be low.  This is historic for when using the JMON DAT board.  Since this board isn't being used.  The JMON MOD resistor is to be installed on the TEC-1D.  It is a `4K7` Resistor that is between `Pin 10` (D6) of the CPU and `Pin 15` of the 4049 Socket.  See the picture on the right.  **Note:** If the keyboard doesn't work the the `4K7` resistor, try `2K2` or even `1K`.  Some boards have different voltage levels on Pin 15.
+- The keyboard input detection scans `Port 3` and checks data line `D6` to be low.  This is historic for when using the JMON DAT board.  Since this board isn't being used.  The JMON MOD resistor is to be installed on the TEC-1D.  It is a `4K7` Resistor that is between `Pin 10` (D6) of the CPU and `Pin 15` of the 4049 Socket.  See the picture on the right.  **Note:** If the keyboard doesn't work with the `4K7` resistor, try `2K2` or even `1K`.  Some boards have different voltage levels on Pin 15.
 
 - For Bit-Bang SIO routines to work, the following circuitry is required.
 
