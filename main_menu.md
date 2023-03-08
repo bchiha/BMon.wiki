@@ -51,7 +51,8 @@ Set up the Serial Terminal Emulator to 'Capture' data into a file.  This file ca
 
 An ASCII-based format for 8-bit data was developed by [INTEL](https://en.wikipedia.org/wiki/Intel_HEX).  The format is commonly used for these types of systems.  [ASM80.com](https://www.asm80.com) creates this file by default on a compilation.
 
-Using this routine, press `GO` and the TEC will go blank and wait for an INTEL file to be transmitted.  During transmission, the current address where the data is being sent will dimly flash on the TEC.  This will give a loading status of how far the loading is progressing.  Once done, a `PASS` or `FAIL` message will appear.  Press `AD` to exit.  If the load fails it will be due to the Checksum being different to what was loaded.  Please check the completion of the Intel HEX file.
+Using this routine, press `GO` and the TEC will go blank and wait for an INTEL file to be transmitted.  During transmission, the rightmost seven segment display with light up and continually change.  This will indicate that data
+is being processed.  Once done, a `PASS` or `FAIL` message will appear.  Press `AD` to exit.  If the load fails it will be due to the Checksum being different to what was loaded.  Please check the completion of the Intel HEX file.
 
 # Other Menu Items
 
