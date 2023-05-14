@@ -39,3 +39,12 @@ This is one way of connecting the Serial Mod to the TEC-1D.  In the PCB diagram,
 <img src="img/tec_mod2.jpg" alt="arrows" width="600">
 <img align="left" src="img/tec_mod1.jpg" alt="arrows" width="250">
 <img align="left" src="img/tec_mod3.jpg" alt="arrows" width="250">
+
+## BMON on the Southern Cross Z80 Computer
+
+I have ported BMON to work on the [Southern Cross](https://github.com/crsjones/Southern-Cross-Computer-z80/) SBC.  It is a full 8K ROM with all the goodies that come with BMON but usable on a Southern Cross computer (SCC).  
+
+For the keyboard to work similar to the TEC, some SCC keys have been remapped. The `Fn` key is now the `GO` key and for `Shift` to work, a button is to be placed between `DIN` or `DIN1` (next to the Serial port) and `GND`.  When the button is pressed, a circuit will be made and DIN will go to GND.
+
+I believe the code is working, but since I don't have a SCC, I asked three people to test the code.  I only heard back from one of the testers, who mostly tested it.  Go on, try it out and let me know what you think?
+

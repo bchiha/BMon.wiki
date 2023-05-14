@@ -4,7 +4,7 @@
 - [External Routine Jump Table](#external-routine-jump-table)
   - [Menu Routine](#menu-routine)
   - [Perimeter Handler Routine](#perimeter-handler-routine)
-  - [Menu Routine & Perimeter Handler (Soft entry)](#menu-routine--perimeter-handler-soft-entry)
+  - [Menu Routine \& Perimeter Handler (Soft entry)](#menu-routine--perimeter-handler-soft-entry)
   - [Bit Bang Serial Transmit / Receive / Delay](#bit-bang-serial-transmit--receive--delay)
   - [ASCII Scrolling Routine](#ascii-scrolling-routine)
   - [Music Routine](#music-routine)
@@ -27,7 +27,7 @@ There are some nice features that JMON has which have been incorporated into BMO
 
 ## KeyPad
 
-All keys have an 'auto repeat' behaviour. Simply, hold the key down for 1 second and the key press will repeat. This is useful when using the `+` and `-` keys for address moving. When data is being entered, the address will auto-increment to the next address when a byte has been entered. If a mistake is made, just press `AD` twice to re-key in the data.
+All keys have an 'auto repeat' behavior. Simply, hold the key down for 1 second and the key press will repeat. This is useful when using the `+` and `-` keys for address moving. When data is being entered, the address will auto-increment to the next address when a byte has been entered. If a mistake is made, just press `AD` twice to re-key in the data.
 
 ## External Routine Jump Table
 
@@ -156,13 +156,13 @@ When the `RESET` button is pressed, all BMon configuration data (RAM locations `
 ### Shift Key
 
 The Shift key has an important feature that when used in conjunction with other keys calls special routines. The most important one is `Shift-0`. This calls the Main Menu routine. Here is what each Shift-n key does.
-| Key | Feature | Key | Feature | Key | Feature |
-| :---: | ------- | :---: | ------- | :---: | ------- |
-| 0 | Main Menu | 1 | Address - 1 | 2 | Call Stepper |
-| 4 | Address + 4 | 5 | Soft Reset | 6 | Address - 4 |
-| 7 | Show Registers | 8 | Address + 8 | 9 | Address + 1 |
-| A | Address - 8 | B | Tiny Basic | C | Games |
-| D | Play Tune | E | ASCII Scrolling | F | Mint |
+| Key | Feature | Key | Feature | Key | Feature | Key | Feature |
+| :---: | ------- | :---: | ------- | :---: | ------- | :---: | ------- |
+| 0 | Main Menu | 1 | Address - 1 | 2 | Call Stepper | 3 | Expansion Menu |
+| 4 | Address + 4 | 5 | Soft Reset | 6 | Address - 4 | 7 | Show Registers |
+| 8 | Address + 8 | 9 | Address + 1 | A | Address - 8 | B | Tiny Basic |
+| C | Games | D | Play Tune | E | ASCII Scrolling | F | Mint |
+
 
 Using the Address jump routines allows quick access when moving through addresses.  They are placed in a Plus formation on the keypad.
 
@@ -175,22 +175,31 @@ Pressing `AD` and then `+` will enter Function Mode 1.  The first DOT of Address
 
 ### Address - '-' Function Mode 2
 Pressing `AD` and then `-` will enter Function Mode 2.  The second DOT of Address Segments will be lit.
-This gives access to a User-defined jump block.  The addresses to the routines are to be placed at `0x3FC0`.  Up to 16 addresses can be placed here.  To quickly jump to these addresses, they are accessed sequentially from the numbers 0-F.  
+This gives access to a User-defined jump block.  The addresses to the routines are to be placed at `0x3FE0`.  Up to 16 addresses can be placed here.  To quickly jump to these addresses, they are accessed sequentially from the numbers 0-F.  
 
-IE: By placing `00 30 80 30` at `0x3FC0`.  Then pressing `AD` `-` and button `0` will jump to address `0x3000`, and pressing button `1` will jump to address `0x3080`.  Up to button `F` at address `0x3FDE`.
+IE: By placing `00 30 80 30` at `0x3FE0`.  Then pressing `AD` `-` and button `0` will jump to address `0x3000`, and pressing button `1` will jump to address `0x3080`.  Up to button `F` at address `0x3FFE`.
 
 Let's say there is a program that is called often.  To run it, the start address of the program needs to be keyed and then the GO. button is pressed.  By placing the start address into the User Jump Table.  Now to run the program just press `AD - x` where `x` is its spot in the jump table.
 
 ### Address - 'GO' Function Mode 3
 Pressing `AD` and then `GO` will enter Function Mode 3.  The third DOT of Address Segments will be lit.
 
-This again is a Jump Table designed for JMON Utility access.  These utilities are not needed anymore since programming for the TEC can be done on your computer.  Currently, this function doesn't do anything but may be used in future versions of BMon.
+This again is a Jump Table designed for BMON Expansion ROM.  If the BMON Expansion ROM is installed at address `0x4000`, routines on the ROM can be called quickly by pressing keys 0 to 8.  The following programs are associated with these keys:
+| Key | Program | Key | Program |
+| :---: | ------- | :---: | ------- |
+| 0 | Expansion ROM Menu | 1 | TEC Magazine Code |
+| 2 | TEC Invaders II | 3 | TEC Maze |
+| 4 | TEC LCD Runner | 5 | Game of Life |
+| 6 | Magic Square | 7 | Banger Music |
+| 8 | Fast Forward utility |   |  |
+
+Other buttons are not in use.  For more information look at the [Expansion ROM](expansion_rom.md) page.
 
 ## Single Stepper
 
 The Single Stepper is useful for debugging code on the TEC.  It has two entry points.  As a [Line by Line](#line-by-line-stepping) or as a [Breakpoint](#breakpoints).  To start the Single Stepper press `Shift-2`
 
-When the stepper is active, Register Contents will be displayed on the Seven Segments.  These are `AF`, `BC`, `DE`, `HL`, `IX`, `IY`, `PC` and `SP`.  Shadow registers are displayed with the decimal point set on the segment.  
+When the stepper is active, Register Contents will be displayed on the Seven Segments.  These are `AF`, `BC`, `DE`, `HL`, `IX`, `IY`, `PC` and `SP`.  Shadow registers are displayed with the decimal point set on the segment.  If an LCD display is installed and the **BMON Expansion ROM**, Registers will also be displayed on the LCD screen.  
 
 For the Stepper to stop on every line, the `INT`  (Pin 16 CPU) line of the CPU must go low when the `M1` (Pin 27 CPU) goes from low to high **AND** `ROM CS` is high.  This is so, only RAM code is stepped.  External Hardware is needed for this to occur.   Using a D Flip-Flop will manage this logic.  There is no header pin for the `ROM CS` line (Pin 15 of the 74HC138 Memory Decoder or Pin 20 of the ROM).  This must be wired underneath the board.  **Note:** A VIA for the `ROM CS` line can be found just beneath the ROM socket.
 
@@ -207,7 +216,7 @@ With the hardware in place, line-by-line stepping can be achieved.  To Navigate 
 Utilising the Stepper Routine can also be done with a call to `RST 38H` or `0xFF` in the code.  When the code sees an `0xFF`, the stepper will be called and the registers will be displayed.  Pressing `GO` here will just continue the execution of the code.  Breakpoints are software triggered and work independently of the `INT` line being sent low.
 
 ## LCD Display
-A 16x2 LCD Display can be connected to the TEC-1F.  When connected BMon will display the 8 bytes in the current 8-byte block.  The first line displays the current address rounded down to the nearest 8.  Then 4 bytes.  The second line displays the Mode the TEC is in, either DATA, Addr or Fn-1,2 or 3.  Then the next 4 bytes.  A Right Arrow is shown to indicate the current address you are viewing.
+A 16x2 or 20x4 LCD Display can be connected to the TEC-1F.  When connected BMon will display the 8 bytes in the current 8-byte block.  The first line displays the current address rounded down to the nearest 8.  Then 4 bytes.  The second line displays the Mode the TEC is in, either DATA, Addr or Fn-1,2 or 3.  Then the next 4 bytes.  A Right Arrow is shown to indicate the current address you are viewing.
 
 The LCD is detected automatically when connected.  To disable this feature and use the LCD for your programs.  Set address `0x3F21` to non 0x00.  See [User Configuration](#user-configuration).
 
@@ -234,3 +243,5 @@ One use will be for an external program to mimic a 'key press' instead of lookin
 | 0x3F4E | During Loop Patch |
 | 0x3F51 | After Key Patch |
 | 0x3F54 | User Keyboard Mod Patch |
+
+**Note:** The Pre-Scan User Patch is used with the BMON Expansion ROM.

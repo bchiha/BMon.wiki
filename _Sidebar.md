@@ -6,5 +6,6 @@
 - [MINT](mint)
 - [Tiny Basic](tiny_basic)
 - [Games](games)
+- [Expansion ROM](expansion_rom)
 - [Memory Map](memory_map)
-- [TEC-1D Compatibility](tec-1d)
+- [TEC-1D/SSC Compatibility](tec-1d)

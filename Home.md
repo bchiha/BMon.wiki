@@ -6,13 +6,18 @@ BMON is a full 8k Monitor for the TEC-1F.  It is designed for the modern Z80 cod
 
 At the core of BMON, is all the good bits of [JMON](https://github.com/tec1group/Software/tree/master/monitors/JMon/) (Jim's Monitor), but without the TAPE transfer routines.  In place of this are Serial Bit-Bang routines to receive and send data via a USB to Serial Adaptor.  Serial I/O routines can be found in the [Main Menu](main_menu.md)
 
-BMON Also contains an ASCII Scrolling Routine, a Music Routine, MINT, Tiny Basic and some Games.  
+BMON Also contains an ASCII Scrolling Routine, a Music Routine, MINT, Tiny Basic and some Games.
+
+More features are available if using the [BMON Expansion ROM](expansion_rom.md) and the Ultimate Expansion Board.
+
 For more information look at the topics on the Side Bar **----->**
 
 ## Videos
 
 Here is a quick 5 minute video showing an overview of all the  
 [BMon Features](https://youtu.be/ZUoBOLNuBQQ).  A must watch!
+
+Here is a video on the **Ultimate Expansion** Add-on and the BMON Expansion ROM that expands the features of BMON. [BMon Expansion](https://youtu.be/D7uKnVKR9Rc).
 
 Also, a
 [TEC-1F Build](https://www.youtube.com/embed/AK2FOw1ilg0) Video
